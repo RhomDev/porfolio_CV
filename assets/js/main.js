@@ -113,19 +113,28 @@
   const navmenuLinks = document.querySelectorAll('.navmenu a');
 
   const navmenuScrollspy = () => {
-    const position = window.scrollY + 200;
-    navmenuLinks.forEach(link => {
-      if (!link.hash) return;
-      const section = document.querySelector(link.hash);
-      if (!section) return;
+    const topLinks = document.querySelectorAll('#navmenu > ul > li > a');
+    let activeLink = null;
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 20);
 
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        document.querySelectorAll('.navmenu a.active').forEach(item => item.classList.remove('active'));
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
-    });
+    if (atBottom) {
+      activeLink = document.querySelector('#navmenu > ul > li > a[href="#portfolio"]');
+    } else {
+      topLinks.forEach(link => {
+        if (!link.hash) return;
+        const section = document.querySelector(link.hash);
+        if (!section) return;
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 220 && rect.bottom > 220) {
+          activeLink = link;
+        }
+      });
+    }
+
+    if (activeLink) {
+      topLinks.forEach(item => item.classList.remove('active'));
+      activeLink.classList.add('active');
+    }
   };
 
   /* ==============================================================
@@ -214,6 +223,41 @@
         shortcutPopup.classList.remove('show');
         shortcutBtn.setAttribute('aria-expanded', 'false');
       }
+    });
+  }
+
+  /* ==============================================================
+     9. Filtrage par Catégorie de Projets (Étude / Personnel / Pro)
+     ============================================================== */
+  const filterBtns = document.querySelectorAll('.portfolio-filter-btn');
+  const projectGroups = document.querySelectorAll('.portfolio-group');
+
+  if (filterBtns.length && projectGroups.length) {
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        projectGroups.forEach(group => {
+          const category = group.getAttribute('data-category');
+          const shouldShow = selected === 'all' || category === selected;
+          group.classList.toggle('is-hidden', !shouldShow);
+          if (shouldShow) {
+            group.querySelectorAll('[data-aos]').forEach(el => el.classList.add('aos-animate'));
+          }
+        });
+
+        if (typeof AOS !== 'undefined') {
+          AOS.refresh();
+        }
+        navmenuScrollspy();
+      });
     });
   }
 })();

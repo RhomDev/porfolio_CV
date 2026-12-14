@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Projet — Romaric Pradeau</title>
+  <title>Robot humanoïde bipède — conception mécanique et actionnement — Romaric Pradeau</title>
+  <meta name="description" content="Conception et prototypage d’un robot humanoïde bipède agile : dimensionnement des couples articulaires, transmissions capstan et courroie, moteurs BLDC et commande FOC.">
   <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
@@ -39,50 +40,122 @@
 
   <main class="main container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-      <a href="../index.html#portfolio" class="btn btn-outline-secondary">← Retour aux projects</a>
-      <a href="#details" class="btn btn-primary">Aller au détail</a>
+      <a href="../index.html#portfolio" class="btn btn-outline-secondary">← Retour aux projets</a>
+      <a href="#dimensionnement" class="btn btn-primary">Voir l’architecture</a>
     </div>
 
     <header class="mb-4">
-      <h1 id="title">Robot Humanoide</h1>
-      <p class="lead" id="subtitle">Résumé court du projet (2–3 phrases).</p>
+      <h1 id="title">Robot humanoïde bipède : concevoir l’actionnement pour la locomotion dynamique</h1>
+      <p class="lead" id="subtitle">Dimensionner une chaîne mécanique compacte, réversible et sans jeu pour la marche rapide, la course et le saut.</p>
     </header>
 
     <section id="details">
       <div class="row">
         <div class="col-lg-8">
-          <h3>Contexte</h3>
-          <p id="contexte">Décris le contexte, le but et l'équipe.</p>
+          <h2 class="h3">Contexte et objectif</h2>
+          <p>Ce projet vise la conception et le prototypage d’un robot humanoïde bipède agile, capable d’enchaîner marche rapide, course et saut. La démarche relie le dimensionnement dynamique des articulations au choix des moteurs et des transmissions, avec une attention particulière portée à la masse, à l’inertie réfléchie et à la capacité de l’actionnement à répondre aux impacts du sol.</p>
+          <p>Les premières estimations considèrent un haut du corps de <strong>3 à 5 kg</strong> et une masse totale en appui monopodal d’environ <strong>5,5 kg</strong>. Ces valeurs servent de base au dimensionnement préliminaire et seront à affiner avec la géométrie et la répartition des masses du prototype.</p>
 
-          <h3>Réalisation</h3>
-          <p id="realisation">Explique ce que tu as fait: tâches, méthodes, résultats.</p>
+          <h2 class="h3 mt-4" id="dimensionnement">Dimensionnement &amp; Architecture Mécanique</h2>
+          <p>Le calcul distingue les couples nécessaires au maintien statique des couples de crête produits pendant les phases dynamiques. Pour représenter les sollicitations de course, un facteur d’impact d’environ <strong>3 g</strong> est retenu comme hypothèse de dimensionnement. Les estimations actuelles conduisent à des crêtes de <strong>18 à 25 N·m à la hanche</strong> et de <strong>35 à 45 N·m au genou</strong>. Ce sont des valeurs estimées, à confirmer par la cinématique, les bras de levier, les profils de mouvement et les essais instrumentés.
+          </p>
+
+          <h3 class="h4 mt-3">Hanche — capstan mono-étage</h3>
+          <p>La hanche associe un moteur BLDC de type <em>outrunner</em> ou <em>pancake</em> à une transmission capstan (cabestan) d’un rapport visé d’environ <strong>8:1</strong>. Cette réduction par câble vise une transmission compacte, à faible jeu et à faible inertie réfléchie, tout en conservant une bonne réversibilité mécanique.</p>
+
+          <h3 class="h4 mt-3">Genou — réduction hybride courroie et capstan</h3>
+          <p>Au genou, l’architecture combine un premier étage par <strong>courroie crantée (~2,5:1)</strong> et un second étage capstan (~6,5:1). Le rapport global visé est donc d’environ <strong>16:1</strong> (2,5 × 6,5 = 16,25). La réduction répartie doit contribuer à transmettre les couples de crête liés aux impacts, tout en limitant le diamètre du tambour final.</p>
+
+          <h3 class="h4 mt-3">Critères de conception</h3>
+          <p>L’architecture recherche une faible inertie réfléchie, un jeu mécanique minimal (<em>zero backlash</em>), une bonne réversibilité (<em>backdrivability</em>) et un rendement supérieur à <strong>90 %</strong>. Ces propriétés sont des objectifs de conception : elles dépendront des matériaux, de la précontrainte et du cheminement des câbles, des pertes dans les paliers et courroies, ainsi que de la réalisation finale. La réversibilité doit permettre à l’articulation de réagir aux efforts externes et de participer à l’absorption des impacts au sol.</p>
+
+          <h2 class="h3 mt-4">Démarche de conception et prototypage</h2>
+          <ol>
+            <li>Établir les hypothèses de masse, de posture et de mouvement, puis distinguer les sollicitations statiques des charges dynamiques.</li>
+            <li>Estimer les couples articulaires de crête et comparer les rapports de réduction nécessaires aux contraintes d’encombrement et d’inertie.</li>
+            <li>Concevoir les interfaces moteur, poulies, tambours, supports et articulations en CAO, en gardant les dimensions de transmission paramétrables.</li>
+            <li>Réaliser les sous-ensembles et prototypes, puis mesurer les efforts, les pertes, la température et le comportement lors des phases d’appui.</li>
+            <li>Itérer sur la commande moteur et les profils de mouvement à partir des résultats d’essais, sans considérer les estimations préliminaires comme des performances validées.</li>
+          </ol>
+          <p>Une fiche complémentaire détaille la conception paramétrique de la jambe, l’architecture par courroie et cabestan ainsi que le script de génération de composants et d’export STEP :</p>
+          <p><a class="btn btn-outline-primary" href="jambe-humanoide-cao.html"><i class="bi bi-gear-wide-connected" aria-hidden="true"></i> Voir la fiche CAO paramétrique de la jambe</a></p>
+
+          <h2 class="h3 mt-4">Références de conception</h2>
+          <p>Ces projets open source ont servi de références documentaires pour situer la démarche parmi différentes approches de conception et de prototypage humanoïdes. Ils constituent des points de comparaison ; l’architecture d’actionnement et les estimations présentées ici correspondent au travail de ce projet.</p>
+          <ul>
+            <li><a href="https://github.com/menloresearch" target="_blank" rel="noopener">Menlo Research</a> — équipe à l’origine du robot humanoïde Asimov ; voir également le dépôt <a href="https://github.com/asimovinc/asimov-1" target="_blank" rel="noopener">Asimov 1</a>, qui rassemble des ressources mécaniques, électriques et de simulation.</li>
+            <li><a href="https://github.com/Roboparty/roboto_origin" target="_blank" rel="noopener">ROBOTO_ORIGIN — RoboParty</a> — projet de robot humanoïde bipède open source avec ressources de conception matérielle, logiciel et simulation.</li>
+          </ul>
         </div>
 
         <aside class="col-lg-4">
-          <h3>Compétences & technologies</h3>
-          <ul id="techs">
-            <li>Automatisme / PLC</li>
-            <li>Programmation embarquée (C/C++)</li>
-            <li>Électronique : capteurs, actionneurs</li>
-            <li>CAO, mesure et tests</li>
+          <h2 class="h3">Repères de dimensionnement</h2>
+          <ul>
+            <li><strong>Masse du haut du corps :</strong> 3–5 kg (estimation)</li>
+            <li><strong>Masse en appui monopodal :</strong> ~5,5 kg (estimation)</li>
+            <li><strong>Hypothèse de course :</strong> facteur dynamique ~3 g</li>
+            <li><strong>Couple de crête hanche :</strong> 18–25 N·m (estimé)</li>
+            <li><strong>Couple de crête genou :</strong> 35–45 N·m (estimé)</li>
           </ul>
 
-          <h3>Liens</h3>
+          <h2 class="h3 mt-4">Actionnement envisagé</h2>
           <ul>
-            <li><a href="#" id="github">Repo GitHub</a></li>
-            <li><a href="#" id="pdf">Fiche PDF / rapport</a></li>
+            <li><strong>Hanche :</strong> moteur BLDC outrunner/pancake + capstan ~8:1</li>
+            <li><strong>Genou :</strong> courroie ~2,5:1 + capstan ~6,5:1</li>
+            <li><strong>Réduction genou :</strong> ~16:1 au total (produit 16,25:1)</li>
+            <li><strong>Commande :</strong> moteurs BLDC avec pilotage FOC envisagé</li>
           </ul>
+
+          <h2 class="h3 mt-4">Compétences techniques</h2>
+          <ul id="techs">
+            <li>Conception mécanique et CAO d’articulations et de transmissions</li>
+            <li>Calcul de dimensionnement statique et dynamique</li>
+            <li>Étude de transmissions capstan, câble et courroie crantée</li>
+            <li>Intégration de moteurs BLDC et commande FOC</li>
+            <li>Prototypage, instrumentation et validation expérimentale</li>
+            <li>Optimisation de la masse, de l’inertie et de la réversibilité</li>
+          </ul>
+          <p class="small text-muted">Rapports, couples et rendements présentés comme estimations ou objectifs de conception ; validation à effectuer sur le prototype.</p>
         </aside>
       </div>
+    </section>
 
-      <h3 class="mt-4">Galerie</h3>
-      <div class="row g-3" id="gallery">
-        <!-- place images dans ../assets/img/projects/ et insère ici -->
-        <div class="col-md-6">
-          <img src="../assets/img/projects/example-1.jpg" class="img-fluid rounded" alt="">
+    <section id="galerie-conception" class="mt-5" aria-labelledby="galerie-title">
+      <h2 id="galerie-title" class="h3">Esquisses d’architecture et de transmission</h2>
+      <p class="text-muted">Ces visuels illustrent des pistes de conception et l’évolution de l’architecture. Les ressorts visibles sur certaines esquisses appartiennent à des variantes exploratoires ; ils ne sont pas retenus dans la chaîne de transmission finale de la version actuelle.</p>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <figure class="card h-100 shadow-sm border-0 mb-0">
+            <a href="../assets/img/projects/robot-humanoide/architecture-prototype-moteurs-cabestan.jpeg" class="glightbox" data-gallery="robot-humanoide" data-title="Architecture de transmission : moteurs en miroir, arbre commun et cabestan">
+              <img src="../assets/img/projects/robot-humanoide/architecture-prototype-moteurs-cabestan.jpeg" class="card-img-top img-fluid" alt="Esquisse de jambe humanoïde montrant deux moteurs BLDC en miroir, un ventilateur central, des poulies et courroies, un arbre commun avec bobine cabestan et le cheminement du câble jusqu’au genou." loading="lazy">
+            </a>
+            <figcaption class="card-body">
+              <h3 class="h5 card-title">Architecture moteur et cabestan</h3>
+              <p class="card-text text-muted small">Vue de principe des moteurs en miroir, du refroidissement central, de l’étage courroie-poulies et de la transmission par câble vers l’articulation. Le ressort représenté correspond à une variante exploratoire, non retenue dans la transmission finale actuelle.</p>
+            </figcaption>
+          </figure>
         </div>
-        <div class="col-md-6">
-          <img src="../assets/img/projects/example-2.jpg" class="img-fluid rounded" alt="">
+        <div class="col-md-6 col-lg-4">
+          <figure class="card h-100 shadow-sm border-0 mb-0">
+            <a href="../assets/img/projects/robot-humanoide/esquisse-jambe-transmission.jpeg" class="glightbox" data-gallery="robot-humanoide" data-title="Esquisse de jambe avec transmission par courroie et câble">
+              <img src="../assets/img/projects/robot-humanoide/esquisse-jambe-transmission.jpeg" class="card-img-top img-fluid" alt="Croquis annoté d’une jambe humanoïde avec moteur, support, ventilateur central, poulie et courroie, système cabestan, câble et articulation entre cuisse et tibia." loading="lazy">
+            </a>
+            <figcaption class="card-body">
+              <h3 class="h5 card-title">Esquisse de la jambe</h3>
+              <p class="card-text text-muted small">Étude du cheminement entre le bloc moteur, le cabestan et l’articulation cuisse-tibia. Les ressorts visibles illustrent des hypothèses antérieures de tension ou d’assistance et ne font pas partie de la chaîne finale actuelle.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <figure class="card h-100 shadow-sm border-0 mb-0">
+            <a href="../assets/img/projects/robot-humanoide/schema-architecture-miroir.jpeg" class="glightbox" data-gallery="robot-humanoide" data-title="Schéma de principe des moteurs en miroir et de la transmission centrale">
+              <img src="../assets/img/projects/robot-humanoide/schema-architecture-miroir.jpeg" class="card-img-top img-fluid" alt="Schéma annoté d’une architecture avec deux moteurs BLDC 5010 de 360 KV montés en miroir, ventilation centrale, poulies, courroies, arbre commun, bobine cabestan et petit tambour d’articulation." loading="lazy">
+            </a>
+            <figcaption class="card-body">
+              <h3 class="h5 card-title">Schéma d’architecture en miroir</h3>
+              <p class="card-text text-muted small">Représentation de principe des deux moteurs 5010, du refroidissement commun et de la réduction entraînant l’arbre central. Les éléments de tension par ressort figurent sur une piste préliminaire et sont exclus de la transmission finale actuelle.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -101,7 +174,7 @@
     <div class="offcanvas-body">
       <ul class="list-unstyled">
         <li><a href="concour-fanuc.html">Concours FANUC</a></li>
-        <li><a href="concour-olympiade-fanuc.html">Concours Olympiade FANUC</a></li>
+        <li><a href="concour-olympiade-physique.html">Concours Olympiade de Physique</a></li>
         <li><a href="robot-suiveur-ligne.html">Robot suiveur de ligne</a></li>
         <li><a href="maintenance-moteur-vr.html">Maintenance moteur (VR)</a></li>
         <li><a href="renovation-maquette-machine.html">Rénovation maquette machine</a></li>
@@ -109,6 +182,7 @@
         <li><a href="mini-robot-humanoide.html">Mini robot humanoïde</a></li>
         <li><a href="recycleur-plastique-3d.html">Recycleur plastique + impression 3D</a></li>
         <li><a href="robot-humanoide.html">Robot humanoïde</a></li>
+        <li><a href="jambe-humanoide-cao.html">Jambe humanoïde — CAO paramétrique</a></li>
       </ul>
     </div>
   </div>

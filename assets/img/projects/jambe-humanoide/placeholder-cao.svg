@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title">
+  <title id="title">Emplacement réservé à une capture CAO</title>
+  <rect width="960" height="420" rx="16" fill="#f4fafd"/>
+  <rect x="3" y="3" width="954" height="414" rx="14" fill="none" stroke="#149ddd" stroke-width="6" stroke-dasharray="18 12"/>
+  <g fill="none" stroke="#149ddd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+    <path d="M405 115h150v70H405zM430 185v100h100V185M430 285l-75 60M530 285l75 60"/>
+    <circle cx="480" cy="150" r="24"/><path d="M355 345h250"/>
+  </g>
+  <text x="480" y="390" text-anchor="middle" fill="#354454" font-family="Arial,sans-serif" font-size="25">Capture CAO à ajouter</text>
+</svg>

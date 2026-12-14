@@ -1,0 +1,224 @@
+\documentclass[10pt, a4paper]{extarticle}
+
+\usepackage[a4paper, margin=0.85cm]{geometry}
+\usepackage{fontspec}
+\usepackage[french, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{sidebarbg}{HTML}{F0F4F8}
+\definecolor{headerbg}{HTML}{E6C8AF}
+\definecolor{headerline}{HTML}{5B799E}
+\definecolor{accent}{HTML}{1B365D}
+\definecolor{muted}{HTML}{5A6872}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.03}
+
+\newcommand{\sidebarsec}[1]{%
+  \vspace{9pt}
+  {\color{accent}\bfseries\uppercase{#1}}\par
+  \vspace{2pt}
+  {\color{accent}\hrule height 0.9pt}
+  \vspace{4pt}
+}
+
+\newcommand{\mainsec}[1]{%
+  \vspace{10pt}
+  {\color{accent}\normalsize\bfseries\uppercase{#1}}\par
+  \vspace{2pt}
+  {\color{accent}\hrule height 1.1pt}
+  \vspace{5pt}
+}
+
+\begin{document}
+
+% ==================== BANDEAU EN-TÊTE (PHOTO PLEINE HAUTEUR) ====================
+\noindent
+\begin{tikzpicture}
+  % Hauteur du bandeau : 3.4cm
+  \def\bannerh{3.4cm}
+  \def\photow{2.85cm}
+
+  % 1. Fond beige du bandeau
+  \fill[headerbg, rounded corners=4pt] (0,0) rectangle (\textwidth, \bannerh);
+
+  % 2. Photo collée bord à bord à gauche (coins arrondis uniquement à gauche)
+  \begin{scope}
+    \clip[rounded corners=4pt] (0,0) rectangle (\photow + 0.2cm, \bannerh);
+    \clip (0,0) rectangle (\photow, \bannerh);
+    \node[anchor=center, inner sep=0pt] at (0.5*\photow, 0.5*\bannerh) {%
+      \includegraphics[width=\photow]{Photo_profil.png}%
+    };
+  \end{scope}
+
+  % 3. Cartouche blanc à droite
+  \coordinate (boxleft) at (\photow + 0.35cm, 0.5*\bannerh);
+  \path (boxleft) -- (\textwidth - 0.35cm, 0.5*\bannerh) coordinate[midway] (boxcenter);
+
+  \fill[white, rounded corners=3pt] (\photow + 0.35cm, 0.3cm) rectangle (\textwidth - 0.35cm, \bannerh - 0.3cm);
+  \draw[headerline!40, line width=0.6pt, rounded corners=3pt] (\photow + 0.35cm, 0.3cm) rectangle (\textwidth - 0.35cm, \bannerh - 0.3cm);
+
+  % Bordure globale par-dessus l'ensemble pour une finition nette
+  \draw[headerline!50, line width=0.8pt, rounded corners=4pt] (0,0) rectangle (\textwidth, \bannerh);
+  \draw[headerline!50, line width=0.8pt] (\photow, 0) -- (\photow, \bannerh);
+
+  % 4. Texte centré
+  \node[anchor=center, align=center] at (boxcenter) {%
+    \begin{tikzpicture}[baseline=-0.5ex]
+      \draw[color=headerline, line width=0.9pt] (0,0) -- (0.95cm,0);
+      \draw[color=headerline, line width=0.9pt, fill=white] (1.03cm,0) circle (2pt);
+    \end{tikzpicture}%
+    \hspace{0.25cm}%
+    {\LARGE\bfseries\color{black!85} ROMARIC PRADEAU}%
+    \hspace{0.25cm}%
+    \begin{tikzpicture}[baseline=-0.5ex]
+      \draw[color=headerline, line width=0.9pt, fill=white] (-1.03cm,0) circle (2pt);
+      \draw[color=headerline, line width=0.9pt] (-0.95cm,0) -- (0,0);
+    \end{tikzpicture}\\[6pt]
+    {\color{headerline}\small\bfseries ROBOTIQUE ET AUTOMATISATION}\\[3pt]
+    {\color{headerline!85}\footnotesize RECHERCHE DE THÈSE DE DOCTORAT}%
+  };
+\end{tikzpicture}
+
+\vspace{6pt}
+
+% ==================== COLONNE GAUCHE ====================
+\begin{tabularx}{\textwidth}{@{}p{0.32\textwidth}@{\hspace{0.04\textwidth}}X@{}}
+\begin{minipage}[t]{\linewidth}
+\vspace{3pt}
+\raggedright
+
+\sidebarsec{Contact}
+\begin{itemize}[leftmargin=*, label=\textbullet, itemsep=2.5pt, topsep=0pt]
+  \item {\bfseries Tél. :} 06-65-13-57-98
+  \item {\bfseries Email :} \href{mailto:romaric.pradeau@proton.me}{romaric.pradeau@proton.me}
+  \item {\bfseries Localisation :} Clermont-Ferrand (63000), France
+  \item {\bfseries Portfolio :} \href{https://rhomdev.github.io/porfolio_CV/}{rhomdev.github.io/porfolio\_CV}
+\end{itemize}
+
+\sidebarsec{Compétences}
+\textbf{\footnotesize Programmation \& IA}\par
+\vspace{1.5pt}
+{\footnotesize Python, C/C++, Java, MATLAB, Simulink, LabVIEW, OpenCV, Git}\par
+\vspace{4.5pt}
+
+\textbf{\footnotesize Robotique \& Perception}\par
+\vspace{1.5pt}
+{\footnotesize ROS 2, cinématique mobile, fusion multicapteurs (LiDAR 3D, caméras), simulation (MuJoCo), bras industriels (Fanuc, Stäubli, Kuka)}\par
+\vspace{4.5pt}
+
+\textbf{\footnotesize Embarqué \& Électronique}\par
+\vspace{1.5pt}
+{\footnotesize Microcontrôleurs (STM32, ESP32, ATmega, PIC16), programmation bare-metal, routage et validation de PCB}\par
+\vspace{4.5pt}
+
+\textbf{\footnotesize Automatisme \& Électricité}\par
+\vspace{1.5pt}
+{\footnotesize Automates programmables (Siemens TIA Portal, Schneider), MQTT, Node-RED, schématique électrique, mise en service}\par
+\vspace{4.5pt}
+
+\textbf{\footnotesize Conception Mécanique \& CAO}\par
+\vspace{1.5pt}
+{\footnotesize SolidWorks, CATIA 3DEXPERIENCE, Siemens NX, Autodesk Fusion, fabrication additive (impression 3D)}\par
+\vspace{3pt}
+
+\sidebarsec{Centres d'intérêt}
+\begin{itemize}[leftmargin=*, label=\textbullet, itemsep=2pt, topsep=0pt]
+  \item {\footnotesize Escalade (bloc, salle et falaise)}
+  \item {\footnotesize Randonnée en montagne}
+\end{itemize}
+
+\sidebarsec{Certifications \& Permis}
+\begin{itemize}[leftmargin=*, label=\textbullet, itemsep=2pt, topsep=0pt]
+  \item {\footnotesize Permis B (véhiculé)}
+  \item {\footnotesize Habilitations électriques : B1V, B2V, BR, BC}
+\end{itemize}
+
+\vspace{12pt}
+\centering
+\setlength{\fboxsep}{2pt}%
+\fcolorbox{black}{white}{\includegraphics[width=2.1cm, height=2.1cm, keepaspectratio]{Site.png}}
+\vspace{3pt}\par
+{\scriptsize\color{muted} \url{https://rhomdev.github.io/porfolio_CV/}}
+\vspace{10pt}
+\end{minipage}
+&
+
+
+
+
+% ==================== COLONNE DROITE (COMPACTE & HOMOGÈNE) ====================
+\begin{minipage}[t]{\linewidth}
+\mainsec{Profil}
+Curieux et créatif, je conçois et prototype en autonomie des systèmes électroniques, maîtrisant le développement logiciel et la modélisation (C, Python, Java, MATLAB, Simulink). J'assure également l'optimisation et le rétrofit de machines existantes par l'intégration d'intelligence artificielle et de contrôle embarqué (ESP32, STM32, PIC16).\par
+\vspace{4pt}
+
+\mainsec{Formations}
+\textbf{Master Automatique et Robotique (En cours)} \hfill {\color{muted}2025 -- 2027}\par
+{\footnotesize\color{muted}UCA -- École Universitaire de Physique et d'Ingénierie (EUPI), Clermont-Ferrand}\par
+\vspace{4pt}
+\textbf{Licence Sciences Pour l'Ingénieur -- Parcours Mécatronique} \hfill {\color{muted}2024 -- 2025}\par
+{\footnotesize\color{muted}UCA EUPI, Clermont-Ferrand}\par
+\vspace{4pt}
+\textbf{DUT Génie Électrique et Informatique Industrielle (GEII)} \hfill {\color{muted}2022 -- 2024}\par
+{\footnotesize\color{muted}Parcours Automatisme et Informatique Industrielle -- UCA Montluçon}\par
+\vspace{4pt}
+
+\mainsec{Expériences professionnelles}
+\textbf{Institut Pascal -- Stagiaire Recherche (Vision \& Robotique)} \hfill {\color{muted}Avr. -- Juil. 2026}\par
+{\footnotesize\color{muted}Aubière (63170)}\par
+\vspace{1.5pt}
+Développement de pipelines Python, ROS\,2 et OpenCV pour l'extraction de données capteurs (rosbags) et le filtrage visuel.\par
+\vspace{4.5pt}
+
+\textbf{ALL RH (Intérim) -- Électricien tertiaire et chantier} \hfill {\color{muted}Mai -- Août 2025}\par
+{\footnotesize\color{muted}Lempdes (63370) / Gerzat (63360)}\par
+\vspace{1.5pt}
+Tirage de câbles (puissance/informatique), mise en conformité, installation d'éclairages LED et gestion DALI.\par
+\vspace{4.5pt}
+
+\textbf{PI System Automation -- Automaticien (Intérim)} \hfill {\color{muted}Juil. -- Août 2024}\par
+{\footnotesize\color{muted}Romagnat (63540)}\par
+\vspace{1.5pt}
+Mise en service d'une ligne de convoyage en scierie : réglage automates/IHM, tests fonctionnels et formation opérateurs.\par
+\vspace{4.5pt}
+
+\textbf{PI System Automation -- Stagiaire Automaticien (DUT GEII)} \hfill {\color{muted}Avr. -- Juil. 2024}\par
+{\footnotesize\color{muted}Romagnat (63540)}\par
+\vspace{1.5pt}
+Simulations et tests en atelier de systèmes automatisés, rédaction de la documentation technique (procédures, schémas).\par
+\vspace{4.5pt}
+
+\textbf{Emplois saisonniers en restauration (Pizzaiolo, Second, Aide)} \hfill {\color{muted}Étés 2021 -- 2023}\par
+{\footnotesize\color{muted}Cazaubon (32150) / Saint-Amant-Tallende (63420)}\par
+\vspace{1.5pt}
+Gestion autonome de la production en forte affluence, contrôle qualité et respect strict des normes HACCP.\par
+\vspace{4pt}
+
+\mainsec{Projets réalisés}
+\textbf{Cellule automatisée 3$\times$3 \& Supervision IoT} \hfill {\color{muted}Sept. -- Déc. 2026}\par
+\vspace{1.5pt}
+Programmation automate modulaire sous TIA Portal (Ladder, GEMMA, codeurs) avec pupitre SIMATIC HMI et supervision web temps réel Node-RED (protocole S7) sur Raspberry Pi.\par
+\vspace{4.5pt}
+
+\textbf{Animation en Association Scientifique} \hfill {\color{muted}Depuis sept. 2024}\par
+\vspace{1.5pt}
+Vulgarisation de la robotique tout public ; développement hardware et software de robots humanoïdes.\par
+\vspace{4.5pt}
+
+\textbf{Concours des Olympiades FANUC} \hfill {\color{muted}2023 -- 2024}\par
+\vspace{1.5pt}
+Conception de la partie automatisme d'un système mécatronique et programmation sur commande numérique (CN).\par
+\end{minipage}
+\end{tabularx}
+
+\end{document}

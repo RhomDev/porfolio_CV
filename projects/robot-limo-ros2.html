@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pilotage &amp; Navigation Autonome de Robots LIMO sous ROS 2 — Romaric Pradeau</title>
+  <meta name="description" content="Développement ROS 2 en Python (rclpy) pour robots mobiles AgileX LIMO : navigation autonome en labyrinthe par LiDAR, sécurité anti-collision, téléopération par marqueurs ArUco et simulation Gazebo.">
+
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="../assets/css/main.css" rel="stylesheet">
+</head>
+<body class="index-page">
+
+  <header id="header" class="header dark-background d-flex flex-column" aria-label="Navigation principale">
+    <button type="button" class="header-toggle d-xl-none bi bi-list" aria-label="Basculer le menu de navigation" aria-expanded="false" aria-controls="navmenu"></button>
+
+    <div class="profile-img">
+      <img src="../assets/img/my-profile-img.jpg" alt="Portrait de Romaric Pradeau" width="120" height="120" class="img-fluid rounded-circle">
+    </div>
+
+    <a href="../index.html" class="logo d-flex align-items-center justify-content-center">
+      <span class="sitename">Romaric Pradeau</span>
+    </a>
+
+    <div class="social-links text-center">
+      <a href="https://www.facebook.com/share/14Li6wpQQL6/" class="facebook" aria-label="Profil Facebook de Romaric Pradeau" target="_blank" rel="noopener"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+      <a href="https://www.instagram.com/pradeau.romaric/" class="instagram" aria-label="Profil Instagram de Romaric Pradeau" target="_blank" rel="noopener"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/romaric-pradeau-095abb2a2" class="linkedin" aria-label="Profil LinkedIn de Romaric Pradeau" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+    </div>
+
+    <nav id="navmenu" class="navmenu" aria-label="Menu du site">
+      <ul>
+        <li><a href="../index.html#hero"><i class="bi bi-house navicon" aria-hidden="true"></i> Accueil</a></li>
+        <li><a href="../index.html#about"><i class="bi bi-person navicon" aria-hidden="true"></i> Profil</a></li>
+        <li><a href="../index.html#etude"><i class="bi bi-file-earmark-text navicon" aria-hidden="true"></i> Formation</a></li>
+        <li><a href="../index.html#resume"><i class="bi bi-briefcase navicon" aria-hidden="true"></i> Expérience Professionnelle</a></li>
+
+        <li class="dropdown">
+          <a href="../index.html#portfolio" class="active"><i class="bi bi-images navicon" aria-hidden="true"></i> Projets <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
+          <ul>
+            <li><a href="../projects/concour-fanuc.html">Concours FANUC</a></li>
+            <li><a href="../projects/concour-olympiade-physique.html">Concours Olympiade de Physique</a></li>
+            <li><a href="../projects/robot-suiveur-ligne.html">Robot suiveur de ligne</a></li>
+            <li><a href="../projects/mini-robot-humanoide.html">Mini robot humanoïde</a></li>
+            <li><a href="../projects/robot-humanoide.html">Robot humanoïde</a></li>
+            <li><a href="../projects/maintenance-moteur-vr.html">Maintenance moteur (VR)</a></li>
+            <li><a href="../projects/renovation-maquette-machine.html">Rénovation maquette machine</a></li>
+            <li><a href="../projects/maquette-tourelle-balistique.html">Maquette tourelle balistique</a></li>
+            <li><a href="../projects/recycleur-plastique-3d.html">Recycleur plastique + impression 3D</a></li>
+            <li><a href="../projects/brodeuse.html">Brodeuse Numérique CNC</a></li>
+            <li><a href="../projects/pipeline-VGGT.html">Pipeline VGGT (Stage M1)</a></li>
+            <li><a href="../projects/rayonnage-siemens-iot.html">Rayonnage Siemens &amp; IoT (M2)</a></li>
+            <li><a href="../projects/robot-limo-ros2.html" class="active">Robots LIMO sous ROS 2</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <a href="../index.html#portfolio" class="btn btn-outline-secondary">← Retour aux projets</a>
+    </div>
+
+    <header class="mb-4 project-header-banner" style="background-image: url('../assets/img/projects/limo/limo_robot.png'); background-size: cover; background-position: center; position: relative; padding: 110px 20px; border-radius: 8px; overflow: hidden;">
+      <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(4, 11, 20, 0.72); border-radius: 8px;"></div>
+      <h1 id="title" style="position: relative; z-index: 1; color: white; text-align: center; margin: 0; font-weight: 700;">Pilotage &amp; Navigation Autonome de Robots LIMO sous ROS 2</h1>
+    </header>
+    <h2 id="subtitle" class="text-muted text-center mb-4 fs-5">Robotique Mobile &amp; ROS 2 (rclpy) • Navigation LiDAR, Sécurité Anti-Collision &amp; Téléopération ArUco</h2>
+
+    <section id="details">
+      <div class="row">
+        <div class="col-lg-8">
+          <h3>Contexte &amp; Plateforme</h3>
+          <p class="text-indent" id="contexte">
+            Dans le cadre de mon parcours en Automatique et Robotique, j'ai développé un espace de travail complet sous <strong>ROS 2</strong> (<code>romaric_ws</code>) dédié à la commande, la perception et la navigation autonome de robots mobiles <strong>AgileX LIMO</strong>, testé aussi bien en simulation <strong>Gazebo</strong> (environnement labyrinthe / zigzag) que sur plateforme réelle.
+          </p>
+          <p class="text-indent">
+            Le robot LIMO embarque un LiDAR 2D (<code>/scan</code>), une caméra RGB/profondeur et une base différentielle/Ackermann pilotée via le topic <code>/cmd_vel</code>. L'objectif était de concevoir une architecture logicielle modulaire en Python (<code>rclpy</code>) combinant pilotage manuel, navigation autonome par capteurs, sécurité matérielle par logiciel et interaction homme-machine par vision.
+          </p>
+
+          <h3>Architecture &amp; Modules Développés</h3>
+
+          <h5>1. Commande Multi-Modes &amp; Navigation Autonome LiDAR (<code>seance_1_chap_3</code>)</h5>
+          <p class="text-indent">
+            Ce package structure le comportement complet du robot autour de plusieurs nœuds ROS 2 orchestrés par des fichiers <em>Launch</em> (<code>full_project_launch.py</code>) :
+          </p>
+          <ul>
+            <li><strong>Sélecteur de mode (<code>selectMode.py</code>) :</strong> Bascule dynamique entre le mode Manuel et le mode Autonome via un appui impulsionnel (front montant sur le bouton de la manette <code>/joy</code>), publié sur le topic booléen <code>/select_mode</code>.</li>
+            <li><strong>Pilotage Manuel (<code>manuel_cmd.py</code>) :</strong> Traduction des axes du joystick en consignes de vitesse linéaire et angulaire (<code>Twist</code>) publiées sur un topic intermédiaire <code>/cmd_</code>.</li>
+            <li><strong>Navigation Autonome en Labyrinthe (<code>auto_cmd.py</code>) :</strong> Algorithme de suivi de mur et d'évitement d'obstacles exploitant les données du LiDAR <code>/scan</code> (profil QoS <code>BEST_EFFORT</code>). Le champ de vision est découpé en secteurs angulaires (±45° et ±67,5°) avec verrouillage d'un mur de référence (<code>lock_right</code> / <code>lock_left</code>) et seuils de distance calibrés (0,25 m, 0,35 m, 0,60 m et 0,80 m).</li>
+            <li><strong>Couche de Sécurité Anti-Collision (<code>verif_mur.py</code>) :</strong> Nœud filtre placé entre les commandes (<code>/cmd_</code>) et les moteurs (<code>/cmd_vel</code>). Il analyse en permanence un cône frontal de ±15° et coupe instantanément toute vitesse d'avance (<code>linear.x = 0.0</code>) lorsqu'un obstacle se trouve à moins de <code>0.20 m</code>.</li>
+          </ul>
+
+          <h5>2. Téléopération par Vision &amp; Marqueurs ArUco (<code>prog_volant_Aruco</code>)</h5>
+          <p class="text-indent">
+            Pour proposer une interface homme-machine sans manette physique, j'ai développé un contrôleur gestuel de type « volant virtuel » basé sur la détection de marqueurs fiduciaires <strong>ArUco</strong> (via <code>usb_cam</code> et <code>aruco_ros</code>) :
+          </p>
+          <ul>
+            <li><strong>Suivi double marqueur (<code>detect_volant_double.py</code>) :</strong> Abonnement aux poses 3D <code>PoseStamped</code> (<code>/pose_result1</code> pour la marche avant, <code>/pose_result2</code> pour la marche arrière, IDs 1 et 19).</li>
+            <li><strong>Asservissement proportionnel &amp; Watchdog :</strong> Conversion de l'inclinaison du marqueur (roulis/tangage) en vitesse angulaire bornée dans [-1.0, 1.0] rad/s, avec un minuteur de sécurité (<em>watchdog</em> à <code>1.0 s</code>) stoppant le robot si le marqueur sort du champ de la caméra. La sortie est ensuite filtrée par le nœud de sécurité <code>verif_mur</code>.</li>
+          </ul>
+
+          <h5>3. Segmentation LiDAR &amp; Identification Géométrique (<code>prog_detect_ball</code>)</h5>
+          <p class="text-indent">
+            En complément de la navigation, des scripts d'étude géométrique sur le flux <code>/scan</code> ont été développés : conversion des coordonnées polaires en cartésiennes (X, Y), détection de ruptures angulaires par produit scalaire vectoriel pour isoler les coins, et regroupement par <strong>clustering DBSCAN</strong> couplé à une régression linéaire par moindres carrés pour identifier les droites des murs.
+          </p>
+
+          <h3>Résultats &amp; Apports</h3>
+          <p class="text-indent" id="resultats">
+            Ce projet a permis de valider l'ensemble de la chaîne de développement robotique sous <strong>ROS 2</strong> :
+          </p>
+          <ul>
+            <li><strong>Maîtrise de l'architecture ROS 2 :</strong> Gestion des profils QoS (<code>BEST_EFFORT</code> vs <code>RELIABLE</code>), remapping de topics dans les fichiers <code>launch.py</code> et découplage propre entre logique de décision et couche de sécurité.</li>
+            <li><strong>Validation Simulation → Réel :</strong> Transition fluide entre les mondes Gazebo (<code>limo_simulation</code>) et les robots physiques AgileX LIMO.</li>
+            <li><strong>Fusion Vision &amp; Capteurs :</strong> Couplage d'une commande intuitive par caméra (ArUco) avec une protection réflexe assurée par le LiDAR 2D.</li>
+          </ul>
+        </div>
+
+        <aside class="col-lg-4">
+          <h3>Compétences &amp; Technologies</h3>
+          <ul id="techs">
+            <li><strong>Middleware :</strong> ROS 2 (<code>rclpy</code>, Launch files, Remapping, QoS)</li>
+            <li><strong>Plateforme :</strong> Robot mobile AgileX LIMO &amp; Simulation Gazebo</li>
+            <li><strong>Capteurs :</strong> LiDAR 2D (<code>LaserScan</code>), Caméra USB, Manette (<code>Joy</code>)</li>
+            <li><strong>Vision par Ordinateur :</strong> Marqueurs ArUco (<code>aruco_ros</code>), estimation de pose 3D</li>
+            <li><strong>Algorithmique :</strong> Suivi de mur, filtrage angulaire, clustering DBSCAN, moindres carrés</li>
+            <li><strong>Langages &amp; Outils :</strong> Python 3 (NumPy, Matplotlib), Linux, Colcon</li>
+          </ul>
+        </aside>
+      </div>
+
+      <h3 class="mt-5 mb-4">Aperçu Matériel</h3>
+      <div class="row g-4" id="gallery">
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/limo/limo_robot.png" class="glightbox" data-gallery="limo-gallery" data-title="Robot mobile AgileX LIMO utilisé sous ROS 2">
+              <img src="../assets/img/projects/limo/limo_robot.png" loading="lazy" class="img-fluid rounded-top" alt="Robot mobile AgileX LIMO équipé d'un LiDAR et d'une caméra">
+            </a>
+            <div class="card-body p-3">
+              <h6 class="card-title fw-bold mb-1">Plateforme Mobile AgileX LIMO</h6>
+              <p class="card-text text-muted small">Robot mobile équipé d'un LiDAR 2D, d'une caméra frontale et d'un ordinateur embarqué sous ROS 2.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer position-relative light-background">
+    <div class="container text-center">
+      <p class="copyright">© <span>Romaric Pradeau</span> — Tous droits réservés</p>
+      <div class="credits">
+        Portfolio d'Ingénierie, Automatique &amp; Robotique
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Retour en haut de page"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
+
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="../assets/vendor/aos/aos.js" defer></script>
+  <script src="../assets/vendor/glightbox/js/glightbox.min.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

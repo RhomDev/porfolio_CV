@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conception CAO paramétrique d’une jambe humanoïde — Romaric Pradeau</title>
+  <meta name="description" content="Architecture mécanique de jambe humanoïde, transmission par courroie et cabestan, génération paramétrique de composants Fusion et export STEP.">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="../assets/css/main.css" rel="stylesheet">
+</head>
+<body class="index-page">
+  <header id="header" class="header dark-background d-flex flex-column" aria-label="Navigation principale">
+    <button type="button" class="header-toggle d-xl-none bi bi-list" aria-label="Basculer le menu de navigation" aria-expanded="false" aria-controls="navmenu"></button>
+    <div class="profile-img"><img src="../assets/img/my-profile-img.jpg" alt="Portrait de Romaric Pradeau" width="120" height="120" class="img-fluid rounded-circle"></div>
+    <a href="../index.html" class="logo d-flex align-items-center justify-content-center"><span class="sitename">Romaric Pradeau</span></a>
+    <div class="social-links text-center">
+      <a href="https://www.facebook.com/share/14Li6wpQQL6/" class="facebook" aria-label="Profil Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+      <a href="https://www.instagram.com/pradeau.romaric/" class="instagram" aria-label="Profil Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/romaric-pradeau-095abb2a2" class="linkedin" aria-label="Profil LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+    </div>
+    <nav id="navmenu" class="navmenu" aria-label="Menu du site">
+      <ul>
+        <li><a href="../index.html#hero"><i class="bi bi-house navicon" aria-hidden="true"></i> Accueil</a></li>
+        <li><a href="../index.html#about"><i class="bi bi-person navicon" aria-hidden="true"></i> Profil</a></li>
+        <li><a href="../index.html#etude"><i class="bi bi-file-earmark-text navicon" aria-hidden="true"></i> Formation</a></li>
+        <li><a href="../index.html#resume"><i class="bi bi-briefcase navicon" aria-hidden="true"></i> Expérience Professionnelle</a></li>
+        <li class="dropdown"><a href="../index.html#portfolio" class="active"><i class="bi bi-images navicon" aria-hidden="true"></i> Projets <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
+          <ul>
+            <li><a href="robot-humanoide.html">Robot humanoïde</a></li>
+            <li><a href="jambe-humanoide-cao.html" class="active" aria-current="page">Jambe humanoïde — CAO paramétrique</a></li>
+            <li><a href="mini-robot-humanoide.html">Mini robot humanoïde</a></li>
+            <li><a href="robot-suiveur-ligne.html">Robot suiveur de ligne</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <a href="../index.html#portfolio" class="btn btn-outline-secondary">← Retour aux projets</a>
+    </div>
+    <header class="mb-4">
+      <h1>Conception mécanique et CAO paramétrique d’une jambe humanoïde</h1>
+      <p class="lead">Architecture de transmission compacte par courroie et cabestan, avec génération de composants sous Autodesk Fusion et export STEP pour reprise dans Fusion ou Siemens NX.</p>
+    </header>
+
+    <figure class="my-4 text-center">
+      <img src="../assets/img/projects/jambe-humanoide/architecture.svg" alt="Schéma de principe : deux moteurs BLDC en miroir alimentent un étage courroie-poulies, un arbre avec bobine cabestan puis un câble vers l’articulation de jambe." class="img-fluid rounded shadow-sm" loading="lazy">
+      <figcaption class="text-muted small mt-2">Architecture fonctionnelle de principe. Les rapports indiqués sont des cibles de conception à confirmer par les diamètres et la géométrie réels.</figcaption>
+    </figure>
+
+    <section id="details">
+      <div class="row">
+        <div class="col-lg-8">
+          <h2 class="h3">Contexte et architecture retenue</h2>
+          <p>Le projet porte sur la conception mécanique des jambes d’un robot humanoïde d’environ <strong>80 à 100 cm</strong>. L’objectif de conception est de viser <strong>15 à 20 N·m aux articulations</strong> ; cette valeur constitue une spécification cible, et ne représente pas un couple mesuré ou validé.</p>
+          <p>L’actionnement envisagé associe deux moteurs <strong>BLDC 5010, 360 KV</strong>, alimentés par une batterie <strong>6S</strong> et montés en miroir dans une disposition linéaire. Un refroidissement central commun est prévu entre les moteurs. Une première réduction par courroie et poulies (ratio indicatif <strong>1:2 à 1:4</strong>) entraîne un arbre central portant la bobine cabestan. Le câble transmet ensuite l’effort au petit tambour d’articulation côté cuisse ou tibia.</p>
+          <p>Le ratio cabestan visé est <strong>1:35, à vérifier</strong> selon les diamètres réels, le cheminement et le nombre de brins actifs. La version actuelle retire les ressorts de la chaîne de transmission et de tension afin de limiter les élasticités et jeux parasites en commande. La structure reste rigide et nervurée ; la précharge et la gestion du mou du câble sont à traiter dans le dimensionnement détaillé.</p>
+
+          <h2 class="h3 mt-4">Méthodologie CAO et simulation</h2>
+          <p>La conception est organisée en sous-ensembles isolables pour les études sous <strong>Autodesk Fusion</strong> ou <strong>Siemens NX</strong>. Les cas d’analyse envisagés sont statiques linéaires et modaux ; leur pertinence dépendra des matériaux, des contacts, des fixations et des chargements effectivement définis.</p>
+          <ul>
+            <li><strong>Support moteur et paliers d’arbre central :</strong> rigidité du support, alignement, appuis et zones de fixation.</li>
+            <li><strong>Grande poulie de l’étage 1 :</strong> géométrie de gorge, liaison à l’arbre et tenue au chargement de courroie.</li>
+            <li><strong>Bobine cabestan et petit tambour d’articulation :</strong> diamètres utiles, enroulement, cheminement et rapport cinématique réel.</li>
+            <li><strong>Liaisons cuisse/tibia :</strong> efforts transmis, raideur des assemblages et jeux angulaires.</li>
+          </ul>
+          <p>Les critères d’itération sont le rapport rigidité/masse, la limitation des déformations et des jeux angulaires, ainsi que l’ajout de congés et de nervures aux zones sollicitées. Les conditions aux limites doivent représenter les appuis et liaisons réels. Le ratio cinématique global, notamment la cible <strong>1:35</strong>, reste à recalculer à partir des cotes retenues.</p>
+
+          <h2 class="h3 mt-4">Génération paramétrique et export STEP</h2>
+          <p>Le script suivant s’exécute dans l’environnement Python d’Autodesk Fusion. Il crée quatre composants conceptuels à partir de <code>PARAMS</code> (dimensions en centimètres, unité interne de l’API), puis exporte chaque composant en STEP. Les solides générés sont des volumes de départ simplifiés : ils ne modélisent pas encore les perçages, dentures, gorges, paliers, fixations ni les détails de câble. Ajuster les paramètres et compléter la géométrie avant fabrication ou simulation.</p>
+          <p><strong>À valider :</strong> le ratio cabestan 1:35, les ratios d’étage, la capacité couple/vitesse de l’ensemble, la tenue thermique, les efforts de câble et les contraintes mécaniques. Les valeurs d’exemple ci-dessous sont uniquement des dimensions de départ.</p>
+          <details class="mb-3">
+            <summary class="fw-bold">Afficher le script Python Fusion (génération et export STEP)</summary>
+            <pre class="p-3 mt-3 rounded bg-light border" style="overflow-x:auto; white-space:pre;"><code>import adsk.core
+import adsk.fusion
+import os
+import traceback
+
+# Dimensions en cm (unité interne de l'API Fusion).
+# Valeurs de départ illustratives : à remplacer par les cotes du dimensionnement.
+PARAMS = {
+    "export_dir": os.path.join(os.path.expanduser("~"), "Desktop", "jambe_humanoide_step"),
+    "support_largeur": 8.0,
+    "support_hauteur": 6.0,
+    "support_epaisseur": 0.8,
+    "poulie_diametre": 5.0,
+    "poulie_epaisseur": 0.8,
+    "cabestan_diametre": 2.0,
+    "cabestan_largeur": 1.8,
+    "tambour_diametre": 1.2,
+    "tambour_largeur": 1.0,
+}
+
+
+def new_component(root, name):
+    """Crée un composant indépendant dans le composant racine."""
+    occurrence = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
+    component = occurrence.component
+    component.name = name
+    return component
+
+
+def extrude_profile(component, sketch, profile, distance):
+    """Extrude un profil de croquis selon une distance en cm."""
+    extrudes = component.features.extrudeFeatures
+    feature_input = extrudes.createInput(
+        profile, adsk.fusion.FeatureOperations.NewBodyFeatureOperation
+    )
+    feature_input.setDistanceExtent(False, adsk.core.ValueInput.createByReal(distance))
+    return extrudes.add(feature_input)
+
+
+def add_rectangle(component, name, width, height, thickness):
+    sketch = component.sketches.add(component.xYConstructionPlane)
+    sketch.name = name + "_profil"
+    corners = adsk.core.Point3D
+    sketch.sketchCurves.sketchLines.addTwoPointRectangle(
+        corners.create(-width / 2, -height / 2, 0),
+        corners.create(width / 2, height / 2, 0),
+    )
+    extrude_profile(component, sketch, sketch.profiles.item(0), thickness)
+
+
+def add_disc(component, name, diameter, thickness):
+    sketch = component.sketches.add(component.xYConstructionPlane)
+    sketch.name = name + "_profil"
+    sketch.sketchCurves.sketchCircles.addByCenterRadius(
+        adsk.core.Point3D.create(0, 0, 0), diameter / 2
+    )
+    extrude_profile(component, sketch, sketch.profiles.item(0), thickness)
+
+
+def run(context):
+    ui = None
+    try:
+        app = adsk.core.Application.get()
+        ui = app.userInterface
+        design = adsk.fusion.Design.cast(app.activeProduct)
+        if not design:
+            raise RuntimeError("Aucun document de conception Fusion actif.")
+
+        root = design.rootComponent
+        parts = [
+            ("01_Support_Moteur_Arbre", "support"),
+            ("02_Grande_Poulie_Etage1", "poulie"),
+            ("03_Bobine_Cabestan_Centrale", "cabestan"),
+            ("04_Petit_Tambour_Articulation", "tambour"),
+        ]
+        output_dir = PARAMS["export_dir"]
+        os.makedirs(output_dir, exist_ok=True)
+
+        for name, kind in parts:
+            component = new_component(root, name)
+            if kind == "support":
+                add_rectangle(component, name, PARAMS["support_largeur"],
+                              PARAMS["support_hauteur"], PARAMS["support_epaisseur"])
+            elif kind == "poulie":
+                add_disc(component, name, PARAMS["poulie_diametre"],
+                         PARAMS["poulie_epaisseur"])
+            elif kind == "cabestan":
+                add_disc(component, name, PARAMS["cabestan_diametre"],
+                         PARAMS["cabestan_largeur"])
+            else:
+                add_disc(component, name, PARAMS["tambour_diametre"],
+                         PARAMS["tambour_largeur"])
+
+            step_path = os.path.join(output_dir, name + ".step")
+            options = design.exportManager.createSTEPExportOptions(component, step_path)
+            if not design.exportManager.execute(options):
+                raise RuntimeError("Échec de l'export STEP : " + step_path)
+
+        ui.messageBox("4 composants conceptuels exportés dans :\\n" + output_dir)
+    except:
+        if ui:
+            ui.messageBox("Erreur lors de la génération :\\n" + traceback.format_exc())</code></pre>
+          </details>
+        </div>
+
+        <aside class="col-lg-4">
+          <h2 class="h3">Repères de conception</h2>
+          <ul>
+            <li><strong>Gabarit visé :</strong> humanoïde de 80–100 cm</li>
+            <li><strong>Couple cible :</strong> 15–20 N·m aux articulations (objectif)</li>
+            <li><strong>Actionneurs :</strong> 2 × BLDC 5010, 360 KV</li>
+            <li><strong>Alimentation :</strong> 6S</li>
+            <li><strong>Étage courroie :</strong> ratio indicatif 1:2 à 1:4</li>
+            <li><strong>Cabestan :</strong> 1:35 à vérifier sur la géométrie réelle</li>
+            <li><strong>CAO :</strong> Fusion, export STEP pour Fusion / NX</li>
+          </ul>
+          <h2 class="h3 mt-4">Compétences et outils</h2>
+          <ul>
+            <li>Conception mécanique et assemblages</li>
+            <li>CAO paramétrique et génération par script</li>
+            <li>Transmission par courroie, poulies et câble</li>
+            <li>Préparation aux analyses statiques linéaires et modales</li>
+            <li>Autodesk Fusion, Python, Siemens NX, STEP</li>
+          </ul>
+          <h2 class="h3 mt-4">Points à vérifier</h2>
+          <ul>
+            <li>Rapports réels selon diamètres efficaces et nombre de brins</li>
+            <li>Couple disponible après réduction et pertes</li>
+            <li>Tension, allongement, cheminement et durée de vie du câble</li>
+            <li>Refroidissement moteur et conditions thermiques</li>
+            <li>Conditions aux limites, matériaux et cas de charge des simulations</li>
+          </ul>
+        </aside>
+      </div>
+
+      <h2 class="h3 mt-5 mb-3">Visuels CAO à compléter</h2>
+      <p>Les vues ci-dessous sont prévues pour accueillir les captures issues de Fusion ou NX, à mesure que le modèle détaillé sera défini.</p>
+      <div class="row g-4">
+        <div class="col-md-6"><figure class="h-100 border rounded p-3 text-center">
+          <img src="../assets/img/projects/jambe-humanoide/placeholder-cao.svg" alt="Emplacement temporaire pour une vue CAO d’ensemble de la jambe humanoïde assemblée." class="img-fluid rounded" loading="lazy">
+          <figcaption class="text-muted small mt-2">À remplacer par une vue assemblée de la jambe. La légende devra préciser les sous-ensembles visibles et l’état du modèle.</figcaption>
+        </figure></div>
+        <div class="col-md-6"><figure class="h-100 border rounded p-3 text-center">
+          <img src="../assets/img/projects/jambe-humanoide/placeholder-cao.svg" alt="Emplacement temporaire pour une capture CAO détaillant la bobine cabestan, le tambour d’articulation et le cheminement du câble." class="img-fluid rounded" loading="lazy">
+          <figcaption class="text-muted small mt-2">À remplacer par une capture de la bobine, du tambour et du cheminement du câble avec leurs diamètres paramétrés.</figcaption>
+        </figure></div>
+      </div>
+    </section>
+  </main>
+  <footer id="footer" class="footer position-relative light-background"><div class="container"><div class="copyright text-center"><p>© <span>Romaric Pradeau</span></p></div><div class="credits text-center">Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a></div></div></footer>
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/vendor/aos/aos.js"></script>
+  <script src="../assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

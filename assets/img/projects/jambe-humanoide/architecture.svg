@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture de principe de la transmission d’une jambe humanoïde</title>
+  <desc id="desc">Deux moteurs BLDC en miroir avec refroidissement central entraînent une réduction par courroie, un arbre portant une bobine cabestan et un câble relié à l’articulation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#149ddd"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#149ddd;stroke-width:3}.txt{font:600 22px Arial,sans-serif;fill:#17212b}.small{font:16px Arial,sans-serif;fill:#354454}.line{stroke:#149ddd;stroke-width:4;fill:none;marker-end:url(#arrow)}.dash{stroke:#8796a5;stroke-width:2;stroke-dasharray:8 7;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="560" rx="18" fill="#f4fafd"/>
+  <text x="600" y="46" text-anchor="middle" class="txt">Transmission de principe — représentation non cotée</text>
+  <rect x="55" y="100" width="205" height="100" rx="12" class="box"/><text x="157" y="140" text-anchor="middle" class="txt">Moteur A</text><text x="157" y="170" text-anchor="middle" class="small">BLDC 5010 · 360 KV</text>
+  <rect x="55" y="345" width="205" height="100" rx="12" class="box"/><text x="157" y="385" text-anchor="middle" class="txt">Moteur B</text><text x="157" y="415" text-anchor="middle" class="small">BLDC 5010 · 360 KV</text>
+  <rect x="280" y="230" width="190" height="90" rx="12" fill="#e6f4fb" stroke="#149ddd" stroke-width="2"/><text x="375" y="265" text-anchor="middle" class="txt">Refroidissement</text><text x="375" y="292" text-anchor="middle" class="small">central commun</text>
+  <path d="M260 150 C320 150 310 215 375 230 M260 395 C320 395 310 330 375 320" class="dash"/>
+  <path d="M260 150 C500 150 450 250 520 250 M260 395 C500 395 450 300 520 300" class="line"/>
+  <rect x="525" y="205" width="180" height="140" rx="12" class="box"/><text x="615" y="245" text-anchor="middle" class="txt">Étage 1</text><text x="615" y="278" text-anchor="middle" class="small">courroie / poulies</text><text x="615" y="310" text-anchor="middle" class="small">ratio indicatif 1:2–1:4</text>
+  <path d="M705 275 H755" class="line"/>
+  <rect x="765" y="205" width="180" height="140" rx="12" class="box"/><text x="855" y="245" text-anchor="middle" class="txt">Arbre central</text><text x="855" y="278" text-anchor="middle" class="small">bobine cabestan</text><text x="855" y="310" text-anchor="middle" class="small">ratio cible 1:35*</text>
+  <path d="M945 275 H995" class="line"/>
+  <rect x="1005" y="205" width="160" height="140" rx="12" class="box"/><text x="1085" y="245" text-anchor="middle" class="txt">Câble</text><text x="1085" y="278" text-anchor="middle" class="small">vers articulation</text><text x="1085" y="310" text-anchor="middle" class="small">cuisse / tibia</text>
+  <text x="600" y="510" text-anchor="middle" class="small">* Rapport cabestan à vérifier avec les diamètres réels et la géométrie d’enroulement.</text>
+</svg>

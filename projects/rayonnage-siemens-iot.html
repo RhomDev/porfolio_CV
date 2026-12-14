@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rayonnage Automatisé 3×3 : Automate Siemens &amp; Supervision IoT — Romaric Pradeau</title>
+  <meta name="description" content="Commande automate Siemens sous TIA Portal (CONT, GEMMA, SIMATIC HMI) et supervision IoT temps réel sous Node-RED (Raspberry Pi, protocole S7) pour une cellule de stockage 3×3.">
+
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="../assets/css/main.css" rel="stylesheet">
+</head>
+<body class="index-page">
+
+  <header id="header" class="header dark-background d-flex flex-column" aria-label="Navigation principale">
+    <button type="button" class="header-toggle d-xl-none bi bi-list" aria-label="Basculer le menu de navigation" aria-expanded="false" aria-controls="navmenu"></button>
+
+    <div class="profile-img">
+      <img src="../assets/img/my-profile-img.jpg" alt="Portrait de Romaric Pradeau" width="120" height="120" class="img-fluid rounded-circle">
+    </div>
+
+    <a href="../index.html" class="logo d-flex align-items-center justify-content-center">
+      <span class="sitename">Romaric Pradeau</span>
+    </a>
+
+    <div class="social-links text-center">
+      <a href="https://www.facebook.com/share/14Li6wpQQL6/" class="facebook" aria-label="Profil Facebook de Romaric Pradeau" target="_blank" rel="noopener"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+      <a href="https://www.instagram.com/pradeau.romaric/" class="instagram" aria-label="Profil Instagram de Romaric Pradeau" target="_blank" rel="noopener"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/romaric-pradeau-095abb2a2" class="linkedin" aria-label="Profil LinkedIn de Romaric Pradeau" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+    </div>
+
+    <nav id="navmenu" class="navmenu" aria-label="Menu du site">
+      <ul>
+        <li><a href="../index.html#hero"><i class="bi bi-house navicon" aria-hidden="true"></i> Accueil</a></li>
+        <li><a href="../index.html#about"><i class="bi bi-person navicon" aria-hidden="true"></i> Profil</a></li>
+        <li><a href="../index.html#etude"><i class="bi bi-file-earmark-text navicon" aria-hidden="true"></i> Formation</a></li>
+        <li><a href="../index.html#resume"><i class="bi bi-briefcase navicon" aria-hidden="true"></i> Expérience Professionnelle</a></li>
+
+        <li class="dropdown">
+          <a href="../index.html#portfolio" class="active"><i class="bi bi-images navicon" aria-hidden="true"></i> Projets <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
+          <ul>
+            <li><a href="../projects/concour-fanuc.html">Concours FANUC</a></li>
+            <li><a href="../projects/concour-olympiade-physique.html">Concours Olympiade de Physique</a></li>
+            <li><a href="../projects/robot-suiveur-ligne.html">Robot suiveur de ligne</a></li>
+            <li><a href="../projects/mini-robot-humanoide.html">Mini robot humanoïde</a></li>
+            <li><a href="../projects/robot-humanoide.html">Robot humanoïde</a></li>
+            <li><a href="../projects/maintenance-moteur-vr.html">Maintenance moteur (VR)</a></li>
+            <li><a href="../projects/renovation-maquette-machine.html">Rénovation maquette machine</a></li>
+            <li><a href="../projects/maquette-tourelle-balistique.html">Maquette tourelle balistique</a></li>
+            <li><a href="../projects/recycleur-plastique-3d.html">Recycleur plastique + impression 3D</a></li>
+            <li><a href="../projects/brodeuse.html">Brodeuse Numérique CNC</a></li>
+            <li><a href="../projects/pipeline-VGGT.html">Pipeline VGGT (Stage M1)</a></li>
+            <li><a href="../projects/rayonnage-siemens-iot.html" class="active">Rayonnage Siemens &amp; IoT (M2)</a></li>
+            <li><a href="../projects/robot-limo-ros2.html">Robots LIMO sous ROS 2</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <a href="../index.html#portfolio" class="btn btn-outline-secondary">← Retour aux projets</a>
+    </div>
+
+    <header class="mb-4 project-header-banner" style="background-image: url('../assets/img/projects/rayonnage/maquette_sous_ensembles.jpg'); background-size: cover; background-position: center; position: relative; padding: 110px 20px; border-radius: 8px; overflow: hidden;">
+      <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(4, 11, 20, 0.72); border-radius: 8px;"></div>
+      <h1 id="title" style="position: relative; z-index: 1; color: white; text-align: center; margin: 0; font-weight: 700;">Commande Automate Siemens &amp; Supervision IoT d'un Rayonnage Automatisé 3×3</h1>
+    </header>
+    <h2 id="subtitle" class="text-muted text-center mb-4 fs-5">Projet Master 2 Mécatronique — Automatique &amp; Robotique (UCA / EUPI) • TIA Portal, SIMATIC HMI &amp; Node-RED (Raspberry Pi)</h2>
+
+    <section id="details">
+      <div class="row">
+        <div class="col-lg-8">
+          <h3>Contexte &amp; Objectifs</h3>
+          <p class="text-indent" id="contexte">
+            Dans le cadre des systèmes automatisés d'intralogistique, ce projet de Master 2 réalisé en binôme (Romaric Pradeau &amp; Inès Trari) porte sur l'automatisation complète et la supervision connectée (IIoT) d'une <strong>cellule de stockage et déstockage automatisé 3×3</strong> (transtockeur).
+          </p>
+          <p class="text-indent">
+            Le système physique repose sur une maquette industrielle <strong>Fischertechnik 24 V (réf. 536631)</strong> composée d'un magasin matriciel de 9 alvéoles triées par couleur (<strong>Rangée 1 : Rouge</strong>, <strong>Rangée 2 : Bleu</strong>, <strong>Rangée 3 : Blanc</strong> sur 3 niveaux), d'un convoyeur d'entrée/sortie (moteur <code>M1</code>, barrières lumineuses <code>I2</code>/<code>I3</code>) et d'un gerbeur 3 axes (horizontal <code>X</code>, vertical <code>Y</code>, cantilever télescopique).
+          </p>
+          <p class="text-indent">
+            L'architecture a été conçue autour de deux piliers complémentaires : <strong>le développement automate modulaire sous Siemens TIA Portal</strong> et <strong>l'intégration IoT temps réel sous Node-RED sur Raspberry Pi</strong>.
+          </p>
+
+          <h3>Développement Automate Siemens (TIA Portal &amp; SIMATIC HMI)</h3>
+          <p class="text-indent">
+            La partie commande a été développée sous <strong>TIA Portal</strong> en langage <strong>CONT (Ladder)</strong> selon une architecture logicielle modulaire structurée autour de blocs fonctionnels (FB) et de blocs de données (DB) :
+          </p>
+          <ul>
+            <li><strong>Gestion des modes de marche et d'arrêt (GEMMA — <code>G7_GEMMA_DB</code>) :</strong> Implémentation complète des procédures de mise en énergie et prise d'origine (<code>PZ → A6 → A1</code>), production normale (<code>F1</code>), arrêt demandé en fin de cycle (<code>A2</code>), mode <strong>Semi-automatique pas à pas</strong> (<code>F5</code>) pour le débogage, mode <strong>Manuel</strong> (<code>F4</code>) avec recalage obligatoire sur les capteurs de référence (<code>I1</code>, <code>I4</code>, <code>I6</code>) au retour en automatique, et gestion de l'<strong>Arrêt d'Urgence</strong> (<code>D1 → A5 → A6</code>).</li>
+            <li><strong>Gestion du stock &amp; Logique inversée (<code>Compteur_Choix_DB</code>, <code>DB9</code>/<code>DB14</code>) :</strong> Évaluation préalable de la faisabilité du cycle via les compteurs <code>nb_rang_1</code> à <code>nb_rang_3</code> (∈ {0, 1, 2, 3}). En chargement, empilement du bas vers le haut (L<sub>libre</sub> = N<sub>i</sub> + 1) ; en déchargement, prélèvement au sommet de la pile selon une logique LIFO (L<sub>occ</sub> = N<sub>i</sub>). Un bit <code>error</code> bloque tout départ cycle en cas de surstockage (3/3) ou de rupture (0/3).</li>
+            <li><strong>Pilotage des axes par comptage rapide (<code>%FB2 G7_Auto_chargement</code> / <code>%DB5</code>) :</strong> Asservissement en position des axes X et Y grâce aux codeurs incrémentaux à effet Hall en quadrature (<code>B1/B2</code> et <code>B3/B4</code>, résolution de <strong>75 impulsions/tour</strong> après réducteur 25/1) lus sur les compteurs rapides <code>%ID925</code> et <code>%ID920</code>. Les 8 cotes de référence (X<sub>0</sub>…X<sub>3</sub>, Y<sub>0</sub>…Y<sub>3</sub>) ont été recalibrées expérimentalement pour compenser les jeux mécaniques.</li>
+            <li><strong>Verrouillages logiciels &amp; Adaptation couleur :</strong> En l'absence de capteur optique de couleur fonctionnel sur la maquette, la sélection opérateur (<code>IHM_CHOIX_COLOR</code> en <code>%MW1102</code>) est copiée et verrouillée dynamiquement dans <code>COLOR</code> (<code>%MW102</code>) dès l'activation du levage (<code>Q6</code>, étape ≤ 5), garantissant l'intégrité du stock en <code>DB9</code> jusqu'à la fin du transfert.</li>
+            <li><strong>Pupitre local SIMATIC HMI :</strong> Conception de 6 vues opérateur complètes : <em>Vue racine</em>, <em>Paramétrage</em> (ajustement en ligne des 8 cotes codeurs, <code>Reset Data</code>, <code>Acquite</code>), <em>Manuel</em> (pilotage direct conditionné par <code>ACTIVATION</code>), <em>Automatique</em> (sélection couleur, Mode Continu, Chargement/Déchargement, Semi-Auto) et les sous-vues <em>Pilotage</em> et <em>Visuelle</em> (<code>Init</code>, <code>DCY</code>, <code>Stop</code>, <code>ARU</code>).</li>
+          </ul>
+
+          <figure class="my-4 text-center">
+            <img src="../assets/img/projects/rayonnage/tia_fb2_chargement.png" alt="Réseau CONT d'appel du bloc fonctionnel FB2 sous TIA Portal" loading="lazy" class="img-fluid rounded shadow-sm">
+            <figcaption class="text-muted small mt-2">Implémentation sous TIA Portal (langage CONT) : réseau d'autorisation, verrous GEMMA et appel du bloc fonctionnel <code>%FB2 "G7_Auto_chargement"</code>.</figcaption>
+          </figure>
+
+          <h3>Architecture IoT &amp; Supervision Temps Réel (Node-RED / Raspberry Pi)</h3>
+          <p class="text-indent">
+            Pour ouvrir la cellule automate vers l'<strong>Industrie 4.0 / IIoT</strong>, une passerelle de supervision distante a été déployée sur un <strong>Raspberry Pi</strong> connecté en réseau Ethernet industriel à l'automate Siemens :
+          </p>
+          <ul>
+            <li><strong>Communication bidirectionnelle S7 :</strong> Des nœuds <strong>Node-RED S7</strong> interrogent périodiquement les blocs de données partagés de l'automate (<code>DB9 "DB_PARTAGER_RASPBERRY"</code> et <code>DB14 "DB_PARTAGE_RASPBERRY_SORTIE"</code>) pour remonter en temps réel l'état du magasin, le mode actif, le sens de transfert et la couleur sélectionnée, tout en permettant l'envoi de consignes (<code>%DB9.DBX6.2</code> pour <code>dcy</code> et <code>%DB14.DBW2</code> pour <code>choix_color</code>).</li>
+            <li><strong>Traitement des flux &amp; Mise en forme :</strong> Des nœuds JavaScript <code>function</code> structurent les variables automate dans un objet <code>msg.payload</code> unifié afin de garantir une synchronisation sans latence ni décalage entre l'état réel de la maquette et l'interface web.</li>
+            <li><strong>Dashboard Web Temps Réel (HTML / CSS / SVG / AngularJS) :</strong> L'ensemble de l'IHM distante est centralisé dans un nœud <code>template</code> unique affichant un <strong>synoptique SVG animé</strong> du magasin 3×3, les mouvements et voyants du gerbeur et du convoyeur, les compteurs individuels par rangée (0/3 à 3/3), le stock total (0/9) et les indicateurs de mode (<code>AUTO</code>, <code>SEMI-AUTO</code>, <code>MANU</code>), de sens (<code>CHARGE</code>, <code>DÉCHARGE</code>) et de couleur.</li>
+          </ul>
+
+          <figure class="my-4 text-center">
+            <img src="../assets/img/projects/rayonnage/nodered_flux_s7.jpg" alt="Flux Node-RED d'échange de données S7" loading="lazy" class="img-fluid rounded shadow-sm">
+            <figcaption class="text-muted small mt-2">Flux Node-RED sur Raspberry Pi : acquisition des blocs de données S7 (DB9/DB14), nœuds de formatage <code>function</code> et injection vers le Dashboard.</figcaption>
+          </figure>
+
+          <figure class="my-4 text-center">
+            <img src="../assets/img/projects/rayonnage/nodered_dashboard.jpg" alt="Interface de supervision temps réel Node-RED Dashboard" loading="lazy" class="img-fluid rounded shadow-sm">
+            <figcaption class="text-muted small mt-2">Tableau de bord IoT temps réel sous Node-RED Dashboard : synoptique SVG animé, compteurs de stock par couleur et état machine.</figcaption>
+          </figure>
+
+          <h3>Résultats &amp; Bilan</h3>
+          <p class="text-indent" id="resultats">
+            La cellule automatisée a été validée sur l'ensemble des scénarios d'exploitation (cycle unique, continu, pas à pas, manuel et reprise après ARU), avec une documentation complète incluant un <strong>Manuel d'Exploitation Opérateur (MAN-RAY-02)</strong> et un <strong>Compte Rendu Technique</strong> détaillant le GEMMA, les logigrammes, la calibration codeurs et le guide de diagnostic :
+          </p>
+          <ul>
+            <li><strong>Fiabilité mécanique et logicielle :</strong> Positionnement précis sur les 9 alvéoles grâce au recalibrage des consignes codeurs (ex. : X<sub>3</sub> ajusté de 1972 à 1890 impulsions, Y<sub>0</sub> de 729 à 690) et zéro collision grâce aux verrouillages sur <code>I6</code> et <code>I2</code>/<code>I3</code>.</li>
+            <li><strong>Cohérence temps réel Automate ↔ IoT :</strong> Rafraîchissement fluide et fidèle du synoptique web Node-RED face aux transitions du programme TIA Portal et du pupitre SIMATIC HMI.</li>
+            <li><strong>Perspectives identifiées :</strong> Intégration d'une lecture automatisée par codes-barres sur les entrées infrarouges <code>A1/A2</code>, passage d'une gestion LIFO à FIFO par colonne et ajout d'un historique des défauts dans Node-RED.</li>
+          </ul>
+        </div>
+
+        <aside class="col-lg-4">
+          <h3>Compétences &amp; Technologies</h3>
+          <ul id="techs">
+            <li><strong>Automate Siemens :</strong> TIA Portal, Langage CONT (Ladder), Blocs FB/DB (<code>%FB2</code>, <code>%DB5</code>, <code>DB9</code>, <code>DB14</code>)</li>
+            <li><strong>Méthodologie :</strong> GEMMA, GRAFCET, Logigrammes, Logique LIFO, Verrouillages de sécurité</li>
+            <li><strong>Instrumentation :</strong> Codeurs incrémentaux quadrature (<code>%ID920</code>/<code>%ID925</code>), Capteurs TOR, Barrières optiques</li>
+            <li><strong>IHM Locale :</strong> Pupitre tactile SIMATIC HMI (6 vues, paramétrage codeurs, diagnostic)</li>
+            <li><strong>IoT &amp; Supervision :</strong> Raspberry Pi, Node-RED, Protocole industriel S7, Dashboard Web</li>
+            <li><strong>Développement Web IoT :</strong> JavaScript (<code>msg.payload</code>), HTML5, CSS3, SVG animé, AngularJS</li>
+            <li><strong>Matériel :</strong> Maquette industrielle Fischertechnik 24 V (réf. 536631)</li>
+            <li><strong>Documentation :</strong> Manuel opérateur (MAN-RAY-02), Rapport technique LaTeX/TikZ</li>
+          </ul>
+
+          <h3>Documents &amp; Liens</h3>
+          <ul>
+            <li><a href="../assets/projet/rayonnage/Rapport_Rayonnage_Siemens_IoT.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Compte Rendu de Projet (PDF)</a></li>
+            <li><a href="../assets/projet/rayonnage/Manuel_Operateur_Rayonnage.pdf" target="_blank" rel="noopener"><i class="bi bi-book" aria-hidden="true"></i> Manuel d'Exploitation Opérateur (PDF)</a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <h3 class="mt-5 mb-4">Galerie Technique</h3>
+      <div class="row g-4" id="gallery">
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/rayonnage/maquette_sous_ensembles.jpg" class="glightbox" data-gallery="rayonnage-gallery" data-title="Architecture physique de la maquette Fischertechnik 3×3">
+              <img src="../assets/img/projects/rayonnage/maquette_sous_ensembles.jpg" loading="lazy" class="img-fluid rounded-top" alt="Vue annotée des sous-ensembles de la maquette Fischertechnik">
+            </a>
+            <div class="card-body p-3">
+              <h6 class="card-title fw-bold mb-1">Cellule de Rayonnage 3×3</h6>
+              <p class="card-text text-muted small">Identification des trois sous-ensembles : rayonnage haut (9 alvéoles), gerbeur 3 axes et convoyeur d'entrée/sortie.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/rayonnage/reperage_es.jpg" class="glightbox" data-gallery="rayonnage-gallery" data-title="Repérage matériel des entrées et sorties automate">
+              <img src="../assets/img/projects/rayonnage/reperage_es.jpg" loading="lazy" class="img-fluid rounded-top" alt="Repérage des capteurs et actionneurs sur la maquette">
+            </a>
+            <div class="card-body p-3">
+              <h6 class="card-title fw-bold mb-1">Repérage des Entrées / Sorties</h6>
+              <p class="card-text text-muted small">Mapping des capteurs TOR (I1 à I6), codeurs rapides (B1-B4) et moteurs 24 V (Q1 à Q8).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/rayonnage/tia_fb2_chargement.png" class="glightbox" data-gallery="rayonnage-gallery" data-title="Programme TIA Portal — Appel %FB2 G7_Auto_chargement">
+              <img src="../assets/img/projects/rayonnage/tia_fb2_chargement.png" loading="lazy" class="img-fluid rounded-top" alt="Réseau CONT TIA Portal appel FB2">
+            </a>
+            <div class="card-body p-3">
+              <h6 class="card-title fw-bold mb-1">TIA Portal — Bloc Fonctionnel %FB2</h6>
+              <p class="card-text text-muted small">Réseau Ladder d'autorisation de départ cycle, gestion d'arrêt et interfaçage des compteurs rapides.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/rayonnage/tia_verrouillage_db9.png" class="glightbox" data-gallery="rayonnage-gallery" data-title="Passerelle DB9/DB14 et verrouillage couleur %MW102">
+              <img src="../assets/img/projects/rayonnage/tia_verrouillage_db9.png" loading="lazy" class="img-fluid rounded-top" alt="Verrouillage mémoire couleur et passerelle DB9 Raspberry Pi">
+            </a>
+            <div class="card-body p-3">
+              <h6 class="card-title fw-bold mb-1">Passerelle S7 (DB9/DB14) &amp; Verrouillage</h6>
+              <p class="card-text text-muted small">Mémorisation dynamique de la couleur (%MW102) et réception des commandes depuis Node-RED.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/rayonnage/nodered_flux_s7.jpg" class="glightbox" data-gallery="rayonnage-gallery" data-title="Flux Node-RED S7 sur Raspberry Pi">
+              <img src="../assets/img/projects/rayonnage/nodered_flux_s7.jpg" loading="lazy" class="img-fluid rounded-top" alt="Flux Node-RED S7">
+            </a>
+            <div class="card-body p-3">
+              <h6 class="card-title fw-bold mb-1">Architecture IoT Node-RED</h6>
+              <p class="card-text text-muted small">Communication S7 temps réel et mise en forme des données automate vers le nœud template.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/rayonnage/nodered_dashboard.jpg" class="glightbox" data-gallery="rayonnage-gallery" data-title="Dashboard Node-RED temps réel">
+              <img src="../assets/img/projects/rayonnage/nodered_dashboard.jpg" loading="lazy" class="img-fluid rounded-top" alt="Dashboard temps réel Node-RED">
+            </a>
+            <div class="card-body p-3">
+              <h6 class="card-title fw-bold mb-1">Supervision Web Temps Réel</h6>
+              <p class="card-text text-muted small">Synoptique SVG animé du magasin 3×3, compteurs par rangée et indicateurs d'état en direct.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/rayonnage/hmi_vue_racine.png" class="glightbox" data-gallery="rayonnage-gallery" data-title="SIMATIC HMI — Vue racine">
+              <img src="../assets/img/projects/rayonnage/hmi_vue_racine.png" loading="lazy" class="img-fluid rounded-top" alt="Écran d'accueil SIMATIC HMI">
+            </a>
+            <div class="card-body p-3">
+              <h6 class="card-title fw-bold mb-1">SIMATIC HMI — Vue Racine</h6>
+              <p class="card-text text-muted small">Écran d'accueil du pupitre tactile donnant accès aux modes Manuel, Automatique et Paramétrage.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/rayonnage/hmi_parametrage.png" class="glightbox" data-gallery="rayonnage-gallery" data-title="SIMATIC HMI — Vue Paramétrage X/Y">
+              <img src="../assets/img/projects/rayonnage/hmi_parametrage.png" loading="lazy" class="img-fluid rounded-top" alt="Vue Paramétrage des positions X et Y sur SIMATIC HMI">
+            </a>
+            <div class="card-body p-3">
+              <h6 class="card-title fw-bold mb-1">SIMATIC HMI — Paramétrage Codeurs</h6>
+              <p class="card-text text-muted small">Réglage des 8 cotes X/Y de référence, acquittement des défauts et remise à zéro des compteurs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/rayonnage/hmi_automatique.png" class="glightbox" data-gallery="rayonnage-gallery" data-title="SIMATIC HMI — Configuration Automatique">
+              <img src="../assets/img/projects/rayonnage/hmi_automatique.png" loading="lazy" class="img-fluid rounded-top" alt="Vue Automatique sur SIMATIC HMI">
+            </a>
+            <div class="card-body p-3">
+              <h6 class="card-title fw-bold mb-1">SIMATIC HMI — Mode Automatique</h6>
+              <p class="card-text text-muted small">Sélection de la couleur entrante, bascule Chargement/Déchargement, Mode Continu et Semi-Auto.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/rayonnage/hmi_pilotage.png" class="glightbox" data-gallery="rayonnage-gallery" data-title="SIMATIC HMI — Sous-vue Pilotage">
+              <img src="../assets/img/projects/rayonnage/hmi_pilotage.png" loading="lazy" class="img-fluid rounded-top" alt="Sous-vue Pilotage sur SIMATIC HMI">
+            </a>
+            <div class="card-body p-3">
+              <h6 class="card-title fw-bold mb-1">SIMATIC HMI — Pilotage &amp; Synoptique</h6>
+              <p class="card-text text-muted small">Compteurs numériques par couleur (Blanc, Bleu, Rouge) et visualisation des axes en temps réel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer position-relative light-background">
+    <div class="container text-center">
+      <p class="copyright">© <span>Romaric Pradeau</span> — Tous droits réservés</p>
+      <div class="credits">
+        Portfolio d'Ingénierie, Automatique &amp; Robotique
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Retour en haut de page"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
+
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="../assets/vendor/aos/aos.js" defer></script>
+  <script src="../assets/vendor/glightbox/js/glightbox.min.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
