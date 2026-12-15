@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian)  (format=lualatex 2026.12.11)  11 DEC 2026 17:32
+This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian)  (format=lualatex 2026.12.11)  15 DEC 2026 01:31
  restricted system commands enabled.
 **CV.tex
 (./CV.tex
@@ -784,15 +784,15 @@ LaTeX Font Info:    ... okay on input line 42.
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: 
-* h-part:(L,W,R)=(24.18501pt, 549.13785pt, 24.18501pt)
-* v-part:(T,H,B)=(24.18501pt, 796.67682pt, 24.18501pt)
+* h-part:(L,W,R)=(18.49411pt, 560.51965pt, 18.49411pt)
+* v-part:(T,H,B)=(18.49411pt, 808.05862pt, 18.49411pt)
 * \paperwidth=597.50787pt
 * \paperheight=845.04684pt
-* \textwidth=549.13785pt
-* \textheight=796.67682pt
-* \oddsidemargin=-48.08498pt
-* \evensidemargin=-48.08498pt
-* \topmargin=-85.08498pt
+* \textwidth=560.51965pt
+* \textheight=808.05862pt
+* \oddsidemargin=-53.77588pt
+* \evensidemargin=-53.77588pt
+* \topmargin=-90.77588pt
 * \headheight=12.0pt
 * \headsep=25.0pt
 * \topskip=10.0pt
@@ -911,18 +911,12 @@ Overfull \hbox (0.79999pt too wide) in paragraph at lines 45--91
 
 File: Site.png Graphic file (type png)
 <use Site.png>
-Package luatex.def Info: Site.png  used on input line 222.
-(luatex.def)             Requested size: 59.74875pt x 59.55786pt.
-
-Underfull \hbox (badness 2229) in paragraph at lines 222--222
-[]\TU/NotoSans(0)/m/n/10 Mise en ser-vice d’une ligne de convoyage en scie-rie
- : ré-glage au-to-
- []
-
+Package luatex.def Info: Site.png  used on input line 233.
+(luatex.def)             Requested size: 91.05052pt x 90.75963pt.
 [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}<./Photo_profil.png>]
-[2<./Site.png>] (./CV.aux)
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}<./Photo_profil.png><./Site.p
+ng>] (./CV.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -932,23 +926,23 @@ Package rerunfilecheck Info: File `CV.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 24293 strings out of 476076
- 100000,1144653 words of node,token memory allocated
+ 24286 strings out of 476076
+ 156265,1144653 words of node,token memory allocated
  477 words of node memory still in use:
    4 hlist, 1 vlist, 1 rule, 5 glue, 3 kern, 1 glyph, 11 attribute, 52 glue_spec
 , 6 attribute_list, 2 write nodes
-   avail lists: 1:1,2:2778,3:705,4:212,5:353,6:125,7:8801,8:38,9:474,10:15,11:82
-9
- 46166 multiletter control sequences out of 65536+600000
- 66 fonts using 21526983 bytes
- 84i,17n,106p,403b,933s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf/fonts/opentype/public/lm/lmmono8-regular.otf></usr/share/fonts
-/truetype/noto/NotoSans-Regular.ttf></usr/share/fonts/truetype/noto/NotoSans-Bol
-d.ttf></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on CV.pdf (2 pages, 174133 bytes).
+   avail lists: 1:1,2:2736,3:946,4:345,5:571,6:179,7:14196,8:1,9:832,10:15,11:13
+06
+ 46160 multiletter control sequences out of 65536+600000
+ 64 fonts using 20869847 bytes
+ 84i,17n,106p,484b,933s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/fonts/truetype/noto/NotoSans-Regular.ttf></usr/share/fonts/truetype/
+noto/NotoSans-Bold.ttf></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmsy10.pfb>
+Output written on CV.pdf (1 page, 170968 bytes).
 
-PDF statistics: 59 PDF objects out of 1000 (max. 8388607)
- 34 compressed objects within 1 object stream
- 3 named destinations out of 1000 (max. 131072)
+PDF statistics: 45 PDF objects out of 1000 (max. 8388607)
+ 26 compressed objects within 1 object stream
+ 2 named destinations out of 1000 (max. 131072)
  16 words of extra memory for PDF output out of 10000 (max. 100000000)
 
