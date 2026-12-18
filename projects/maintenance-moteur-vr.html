@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Projet — Romaric Pradeau</title>
+  <title>Maintenance vibratoire de moteur &amp; Réalité Virtuelle — Romaric Pradeau</title>
+  <meta name="description" content="Étude de maintenance préventive d’un moteur de pompage par analyse vibratoire, essais de défauts et visualisation immersive sous Unity et Blender.">
   <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
@@ -39,51 +40,150 @@
 
   <main class="main container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-      <a href="../index.html#portfolio" class="btn btn-outline-secondary">← Retour aux projects</a>
-      <a href="#details" class="btn btn-primary">Aller au détail</a>
+      <a href="../index.html#portfolio" class="btn btn-outline-secondary">← Retour aux projets</a>
     </div>
 
-    <header class="mb-4">
-      <h1 id="title">Titre du projet</h1>
-      <p class="lead" id="subtitle">Résumé court du projet (2–3 phrases).</p>
+    <header class="mb-4 project-header-banner" style="background-image: url('../assets/img/projects/maintenance-vr/rapport-10.jpg'); background-size: cover; background-position: center 58%; position: relative; padding: 110px 20px; border-radius: 8px; overflow: hidden;">
+      <div style="position:absolute; inset:0; background:rgba(4,11,20,.72);"></div>
+      <h1 id="title" style="position:relative; z-index:1; color:white; text-align:center; margin:0; font-weight:700;">Maintenance préventive par analyse vibratoire &amp; Réalité Virtuelle</h1>
     </header>
+    <h2 id="subtitle" class="text-muted text-center mb-4 fs-5">Projet SAE — Diagnostic vibratoire d’un moteur de pompage et support pédagogique sous Unity / Blender</h2>
 
     <section id="details">
       <div class="row">
         <div class="col-lg-8">
-          <h3>Contexte</h3>
-          <p id="contexte">Décris le contexte, le but et l'équipe.</p>
+          <h3>Problématique industrielle &amp; objectifs</h3>
+          <p class="text-indent" id="contexte">
+            Dans cette situation d’apprentissage et d’évaluation, le cas étudié est celui d’un moteur triphasé entraînant une pompe dans une usine de traitement de l’eau. Une dégradation mécanique peut provoquer des vibrations anormales, accélérer l’usure et conduire à un arrêt non planifié. Le projet associe des mesures sur banc à une maquette immersive afin d’expliquer le fonctionnement nominal et les symptômes de défaut dans un cadre pédagogique.
+          </p>
+          <p class="text-indent">
+            L’objectif est de comparer un état de référence à des situations dégradées, de repérer les indicateurs qui changent et de montrer comment une inspection préventive peut orienter un diagnostic avant une intervention. Les essais servent à comprendre les signatures vibratoires ; ils ne constituent pas un système de diagnostic automatisé validé.
+          </p>
 
-          <h3>Réalisation</h3>
-          <p id="realisation">Explique ce que tu as fait: tâches, méthodes, résultats.</p>
+          <h3>Essais &amp; démarche de diagnostic</h3>
+          <p class="text-indent">
+            J’ai établi un fonctionnement témoin, puis comparé plusieurs configurations : masses ajoutées sur l’hélice pour provoquer un déséquilibre et axe excentré pour représenter un défaut d’alignement. Les mesures de vitesse, fréquence, température et vibration ont été relevées à différents régimes. Un délai d’au moins quinze minutes entre les séries a limité l’influence de l’échauffement sur la comparaison.
+          </p>
+          <ul>
+            <li>Relever les grandeurs utiles à plusieurs vitesses de rotation et consigner les conditions d’essai.</li>
+            <li>Comparer les courbes de référence aux essais avec déséquilibre ou axe excentré.</li>
+            <li>Interpréter les écarts en tenant compte des limites de l’échantillonnage et du banc.</li>
+            <li>Identifier les mesures qui pourraient alimenter ultérieurement une détection d’anomalie.</li>
+          </ul>
+
+          <figure class="my-4 text-center">
+            <img src="../assets/img/projects/maintenance-vr/rapport-06.jpg" alt="Courbes de test du fonctionnement nominal du moteur" loading="lazy" class="img-fluid rounded shadow-sm">
+            <figcaption class="text-muted small mt-2">Courbes de fonctionnement — évolution de la vitesse, de la température et des vibrations.</figcaption>
+          </figure>
+
+          <h3>Automatisation du banc d’essai</h3>
+          <p class="text-indent">
+            Le moteur triphasé a été choisi avec une plaque signalétique exploitable. Pour l’alimentation disponible sur le banc, les essais ont été menés en montage triangle et la vitesse commandée par variation de fréquence. Ces choix ont permis de faire varier le régime tout en observant l’évolution des grandeurs mesurées.
+          </p>
+          <p class="text-indent">
+            Le variateur communiquant en <strong>Ethernet/IP</strong>, une plateforme <strong>Rockwell</strong> compatible a été retenue. J’ai structuré le programme sous <strong>RSLogix</strong> à partir d’un GRAFCET, en séparant le démarrage et l’arrêt du variateur, les temporisations et le séquencement des étapes. Cette organisation facilite la lecture du cycle et les essais successifs.
+          </p>
+
+          <figure class="my-4 text-center">
+            <img src="../assets/img/projects/maintenance-vr/rapport-05.jpg" alt="Montage expérimental et capteur de vibrations sur moteur" loading="lazy" class="img-fluid rounded shadow-sm">
+            <figcaption class="text-muted small mt-2">Montage expérimental : motorisation, variateur, automate, hélice et capteur vibratoire.</figcaption>
+          </figure>
+
+          <h3>Expérience immersive &amp; modélisation 3D</h3>
+          <p class="text-indent">
+            La scène Unity prolonge l’étude expérimentale par un support de présentation et de formation : elle place l’utilisateur dans un bureau puis une salle d’essai, où il peut observer plusieurs configurations moteur sans manipuler le banc réel. Les trois moteurs modélisés dans Blender disposent de parties tournantes ; une vibration globale simulée rend visuellement perceptible l’état dégradé. L’expérience aide à mettre en relation un défaut mécanique et son effet observable, dans un environnement sans exposition aux pièces en mouvement.
+          </p>
+          <ul>
+            <li>Modéliser les moteurs et leurs éléments mobiles dans Blender, puis intégrer les modèles dans la scène Unity.</li>
+            <li>Mettre en place les déplacements VR à partir d’une application de démonstration et définir les collisions avec le sol et les murs.</li>
+            <li>Permettre à l’utilisateur de choisir entre les moteurs à l’aide de boutons interactifs.</li>
+            <li>Associer l’animation des pièces et la vibration visuelle aux configurations présentées.</li>
+          </ul>
+
+          <h3>Résultats &amp; valeur pour les utilisateurs</h3>
+          <p class="text-indent" id="resultats">
+            En fonctionnement témoin, les vibrations mesurées restent proches de <strong>0,8 mm/s à pleine vitesse</strong> et de <strong>0,3 mm/s à vitesse réduite</strong>, avec une température autour de <strong>39–40 °C</strong>. L’essai de déséquilibre fait fortement augmenter le niveau vibratoire — jusqu’à environ <strong>50 mm/s</strong> sur les mesures — et a conduit à sécuriser mécaniquement le banc. Ces observations fournissent des exemples concrets à commenter lors d’une sensibilisation au diagnostic préventif.
+          </p>
+          <p class="text-indent">
+            La configuration avec axe excentré produit des variations plus modestes. Le volume de mesures ne suffit pas à construire un diagnostic automatisé robuste : le résultat est une étude comparative et un premier support pédagogique, pas un outil de maintenance déployable. La visualisation VR permet de présenter les composants, les mouvements et les écarts de comportement dans des conditions contrôlées ; elle peut préparer une formation avant l’intervention sur équipement réel.
+          </p>
         </div>
 
         <aside class="col-lg-4">
-          <h3>Compétences & technologies</h3>
+          <h3>Compétences &amp; technologies</h3>
           <ul id="techs">
-            <li>Automatisme / PLC</li>
-            <li>Programmation embarquée (C/C++)</li>
-            <li>Électronique : capteurs, actionneurs</li>
-            <li>CAO, mesure et tests</li>
+            <li><strong>Maintenance industrielle :</strong> analyse vibratoire préventive et diagnostic</li>
+            <li><strong>Automatisme :</strong> Rockwell RSLogix, Ethernet/IP, GRAFCET et programmation Ladder</li>
+            <li><strong>Électrotechnique :</strong> moteur triphasé, montage triangle/étoile, variateur de vitesse</li>
+            <li><strong>Instrumentation :</strong> analyseur de vibrations, température et fréquence</li>
+            <li><strong>Modélisation 3D :</strong> Blender — moteurs, rotations et vibrations</li>
+            <li><strong>Réalité virtuelle :</strong> Unity, interactions 3D, déplacements et collisions</li>
+            <li><strong>Virtualisation :</strong> Oracle VM VirtualBox sous Windows XP 32 bits</li>
+            <li><strong>Méthode :</strong> planification des essais, comparaison de courbes et documentation</li>
           </ul>
 
-          <h3>Liens</h3>
+          <h3>Documents &amp; liens</h3>
           <ul>
-            <li><a href="#" id="github">Repo GitHub</a></li>
-            <li><a href="https://youtu.be/gsAYWd5Snhg" id="youtube">Video Presentation et resumé</a></li>
-            <li><a href="../assets/Rapport_VR.pdf" download="Rapport_VR.pdf" target="_blank" rel="noopener">Télécharger Rapport (PDF)</a></li>
+            <li><a href="https://youtu.be/gsAYWd5Snhg" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> Vidéo de présentation</a></li>
+            <li><a href="../assets/Rapport_VR.pdf" download="Rapport_VR.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Télécharger le rapport (PDF)</a></li>
           </ul>
+
+          <h3>Limites &amp; suites possibles</h3>
+          <p>
+            Une suite pertinente consisterait à enrichir le parcours avec des étapes guidées de consignation et d’inspection, des scénarios de défaut paramétrables et un retour visuel explicite sur les observations de l’apprenant. Ces éléments restent des pistes d’évolution : l’application actuelle permet surtout de se déplacer, choisir un modèle et visualiser ses mouvements. Il faudrait aussi mesurer la fluidité sur le casque cible, simplifier les commandes en immersion et optimiser les modèles 3D si nécessaire, puis évaluer la compréhension auprès d’utilisateurs. Une détection automatique ne devrait être ajoutée qu’après acquisition d’un jeu de mesures plus complet.
+          </p>
         </aside>
       </div>
 
-      <h3 class="mt-4">Galerie</h3>
-      <div class="row g-3" id="gallery">
-        <!-- place images dans ../assets/img/projects/ et insère ici -->
+      <h3 class="mt-5 mb-4">Galerie technique</h3>
+      <div class="row g-4" id="gallery">
         <div class="col-md-6">
-          <img src="../assets/img/projects/example-1.jpg" class="img-fluid rounded" alt="">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/maintenance-vr/rapport-04.jpg" class="glightbox" data-gallery="maintenance-vr-gallery" data-title="Choix du moteur et de son montage électrique">
+              <img src="../assets/img/projects/maintenance-vr/rapport-04.jpg" loading="lazy" class="img-fluid rounded-top" alt="Choix du moteur pour l'étude vibratoire">
+            </a>
+            <div class="card-body p-3"><h6 class="card-title fw-bold mb-1">Choix du banc moteur</h6><p class="card-text text-muted small">Sélection d'un moteur identifiable et compatible avec le montage en triangle disponible.</p></div>
+          </div>
         </div>
         <div class="col-md-6">
-          <img src="../assets/img/projects/example-2.jpg" class="img-fluid rounded" alt="">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/maintenance-vr/rapport-07.jpg" class="glightbox" data-gallery="maintenance-vr-gallery" data-title="Essais avec masses ajoutées pour simuler un déséquilibre">
+              <img src="../assets/img/projects/maintenance-vr/rapport-07.jpg" loading="lazy" class="img-fluid rounded-top" alt="Courbes obtenues avec déséquilibre ajouté">
+            </a>
+            <div class="card-body p-3"><h6 class="card-title fw-bold mb-1">Simulation du déséquilibre</h6><p class="card-text text-muted small">Ajout de masses sur l'hélice pour représenter la présence d'un objet étranger ou d'une perturbation.</p></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/maintenance-vr/rapport-08.jpg" class="glightbox" data-gallery="maintenance-vr-gallery" data-title="Courbes vibratoires comparées en cas de défaut">
+              <img src="../assets/img/projects/maintenance-vr/rapport-08.jpg" loading="lazy" class="img-fluid rounded-top" alt="Résultats vibratoires des essais avec défaut">
+            </a>
+            <div class="card-body p-3"><h6 class="card-title fw-bold mb-1">Comparaison des signatures vibratoires</h6><p class="card-text text-muted small">Analyse des écarts entre fonctionnement nominal et configurations dégradées.</p></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/maintenance-vr/rapport-10.jpg" class="glightbox" data-gallery="maintenance-vr-gallery" data-title="Environnement Unity développé pour la maintenance en réalité virtuelle">
+              <img src="../assets/img/projects/maintenance-vr/rapport-10.jpg" loading="lazy" class="img-fluid rounded-top" alt="Modélisation du moteur et environnement VR sous Unity">
+            </a>
+            <div class="card-body p-3"><h6 class="card-title fw-bold mb-1">Simulation VR sous Unity</h6><p class="card-text text-muted small">Salle d'essai virtuelle, moteurs Blender, animation des pièces tournantes et sélection interactive.</p></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/maintenance-vr/rapport-11.jpg" class="glightbox" data-gallery="maintenance-vr-gallery" data-title="Modèles 3D Blender des moteurs utilisés dans Unity">
+              <img src="../assets/img/projects/maintenance-vr/rapport-11.jpg" loading="lazy" class="img-fluid rounded-top" alt="Modèle 3D Blender de moteur">
+            </a>
+            <div class="card-body p-3"><h6 class="card-title fw-bold mb-1">Modélisation 3D des moteurs</h6><p class="card-text text-muted small">Modèles réalisés pour reproduire les configurations de fonctionnement et les défauts simulés.</p></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-0">
+            <a href="../assets/img/projects/maintenance-vr/rapport-12.jpg" class="glightbox" data-gallery="maintenance-vr-gallery" data-title="Troisième modèle 3D utilisé pour la simulation VR">
+              <img src="../assets/img/projects/maintenance-vr/rapport-12.jpg" loading="lazy" class="img-fluid rounded-top" alt="Troisième moteur modélisé dans Blender">
+            </a>
+            <div class="card-body p-3"><h6 class="card-title fw-bold mb-1">Variation de configuration</h6><p class="card-text text-muted small">Un troisième moteur Blender permet d'élargir les choix disponibles dans l'application immersive.</p></div>
+          </div>
         </div>
       </div>
     </section>
